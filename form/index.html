@@ -227,6 +227,7 @@ function ctr(){document.querySelectorAll('[data-ctr]').forEach(function(b){var k
 ctr();
 
 /* ---------- パスポート ---------- */
+PPForm.birthDefault($('birth'));   // 生年月日のカレンダーは1990年から開く
 var pp=PPForm.create({box:$('paxList'),
   title:function(i){return i===0?'代表者':'参加者 '+(i+1)},
   tag:function(i){return i<S.adults?'大人':'子供'},

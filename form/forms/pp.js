@@ -119,6 +119,17 @@
     });
   }
 
+  /** 生年月日のカレンダーを、空欄のときは1990年から開く。
+   *  空欄の欄を押したら仮に 1990-01-01 を入れてカレンダーを開き、何も選ばずに閉じたら空欄に戻す（仮の日付は保存されない） */
+  function birthDefault(inp, def) {
+    if (!inp || inp.dataset.bd) return; inp.dataset.bd = '1'; def = def || '1990-01-01';
+    var seed = function () { if (!inp.value && !inp.readOnly) { inp.value = def; inp.dataset.seed = '1'; } };
+    inp.addEventListener('pointerdown', seed); inp.addEventListener('focus', seed);
+    var keep = function () { delete inp.dataset.seed; };
+    inp.addEventListener('input', keep); inp.addEventListener('change', keep);
+    inp.addEventListener('blur', function () { if (inp.dataset.seed && inp.value === def) inp.value = ''; delete inp.dataset.seed; });
+  }
+
   // 読み取りは1件ずつ順番に（端末の負荷を抑える）
   var queue = Promise.resolve();
 
@@ -183,6 +194,7 @@
         + '<label class="fld" data-row="pickup" hidden><span>' + esc(o.pickupLabel || 'パスポート受取予定日') + ' ' + (o.pickupRequired ? '<i class="req">必須</i>' : '<i class="opt">任意</i>') + '</span><input type="date" data-pf="pickup"></label>'
         + '</div>' + (o.extraHtml ? '<div class="pp-extra">' + o.extraHtml(i) + '</div>' : '');
       el.innerHTML = h;
+      birthDefault(el.querySelector('[data-pf="birthDate"]'));
 
       el.querySelectorAll('.choice input').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { q.status = r.value; mode(i); o.onChange(i, q); } }); });
       var file = el.querySelector('.drop input'), drop = el.querySelector('.drop');
@@ -366,5 +378,5 @@
     };
     return api;
   }
-  root.PPForm = { create: create, readPassport: readPassport, parseViz: parseViz, esc: esc, fmt: fmt, natName: natName, NATS: NATS };
+  root.PPForm = { create: create, birthDefault: birthDefault, readPassport: readPassport, parseViz: parseViz, esc: esc, fmt: fmt, natName: natName, NATS: NATS };
 })(window);
