@@ -12,7 +12,12 @@
 .notice{background:var(--bg);border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:14px}
 .notice ul{margin:0;padding-left:1.2em}
 .notice li{margin:2px 0}
-.notice .line{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:#06C755;text-decoration:none}
+.line-box{display:flex;gap:14px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+.line-box img{flex:none;width:112px;height:112px;border:1px solid var(--hair);border-radius:8px;padding:4px;background:#fff;image-rendering:pixelated}
+.line-box b{display:block;color:#06C755;font-size:15px}
+.line-box span{display:block;font-size:12.5px;color:var(--mute);line-height:1.6;margin:2px 0 6px}
+.notice .line{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff;background:#06C755;border-radius:99px;padding:7px 16px;text-decoration:none;font-size:14px}
+@media(max-width:420px){.line-box img{width:92px;height:92px}}
 .carrier{display:block;font-size:12.5px;color:var(--warn);background:var(--warn-l);border-radius:8px;padding:6px 10px;margin-top:6px}
 .unit{display:flex;align-items:center;gap:8px}
 .unit input{max-width:160px}
@@ -33,7 +38,11 @@
       <li>海外旅行保険の加入をご希望の方には、別途お申込書をお送りします。</li>
       <li>docomo・au（ezweb）・SoftBankなどのキャリアメールは、メールが届かないトラブルが起きやすいため、それ以外のメールアドレスをご入力ください。</li>
     </ul>
-    <a class="line" href="https://line.me/ti/p/e-2XY8y9cS" target="_blank" rel="noopener">サントラベル LINE 友だち追加 ↗</a>
+    <div class="line-box">
+      <img src="img/line-qr.svg" alt="サントラベル LINE 友だち追加のQRコード" width="112" height="112">
+      <div><b>サントラベル LINE 友だち追加</b><span>スマホのカメラでQRコードを読み取るか、下のボタンから追加してください。ご旅行のご案内やご質問にLINEでお応えします。</span>
+      <a class="line" href="https://line.me/ti/p/e-2XY8y9cS" target="_blank" rel="noopener">LINEで友だち追加 ↗</a></div>
+    </div>
   </div>
   <div class="demo" id="demo" hidden>試作版のプレビューです。入力内容は送信されません。</div>
 
