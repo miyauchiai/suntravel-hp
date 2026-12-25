@@ -19,10 +19,10 @@
 > ［新しいデプロイ］は使わないでください。URLが変わり、サイト（tours.html の API_URL）が予約管理シートとつながらなくなります。
 
 - 現在のウェブアプリURL（tours.html の `API_URL`）：
-  `https://script.google.com/macros/s/AKfycbxcpd82ognNzyklT20gCCV5_sZUXZyvTCwtfAH76W85fQAKpEybJjwDyOk6QcJYUndt/exec`
+  `https://script.google.com/macros/s/AKfycbz8R1kgesqjX4gOt-BCbYcLivZ9G2iIvMvXC-OnSL7PuC4IjiL7b2IDBxEjxEQOiACl/exec`
 - URLが変わってしまった場合は、新しいURLを `tours.html` の `var API_URL=` に設定してコミットする。
 
 ## そのほか
 - 変更を GitHub（main）に反映したら、Google ドライブ「サントラベルHP バックアップ」フォルダにもバックアップを追加する。
-- 予約管理スプレッドシート：https://docs.google.com/spreadsheets/d/1opgavHwsUVodk8ZRxuyhmRoIiqAi6eUzfZUDe_j2Cxs/edit
+- 予約管理スプレッドシート（サントラベルのGoogleアカウント suntravel.jp@gmail.com のもの。2026-12-25 に移行）：https://docs.google.com/spreadsheets/d/1YupZ-RnprTH5e6ldQb-jQaoMgj6iJIaWe69bV-uokCg/edit
 - コミットの作者は `Sun Travel <noreply@suntravel.jp>`。
